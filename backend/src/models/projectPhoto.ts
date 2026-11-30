@@ -28,6 +28,11 @@
         default: true,
       },
 
+      type: {
+        type: String,
+        default: "webapp",
+      },
+
       amount: {
         type: Number,
         default: 0,

@@ -1,28 +1,32 @@
-// import hero from "../assets/hero.jpg";
+export const FALLBACK_PROJECT_IMAGE =
+  "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format";
+
+export const normalizeUrl = (url) => {
+  if (!url || url === "#") return "#";
+  if (/^https?:\/\//i.test(url)) return url;
+  return `https://${url}`;
+};
 
 const webData = {
-  heroSection: [
-    {
-      content: "We Build Modern Web & Mobile Applications",
-      image:
-        "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80&auto=format",
-    },
-  ],
+  heroSection: {
+    title: "Ideas • Innovation • Impact",
+    subtitle: "We Build Modern Web & Mobile Applications",
+    image:
+      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80&auto=format",
+  },
 
-  aboutSection: [
-    {
-      heading: "Full Stack Developer",
-      content:
-        "We design and develop scalable web and mobile applications, admin dashboards, and custom business solutions using the MERN stack. I help startups and businesses transform ideas into powerful digital products.",
-    },
-  ],
+  aboutSection: {
+    aboutTitle: "Full-Stack Engineering & Digital Product Studio",
+    aboutDescription:
+      "At TechSentinels, we design and develop scalable web and mobile applications, enterprise admin dashboards, and custom software solutions using modern full-stack architectures. We help startups and growing businesses transform bold ideas into secure, high-impact digital products.",
+  },
 
   services: [
     {
       _id: "1",
       title: "Business Website Development",
       description:
-        "Professional responsive company websites with SEO optimization and CMS integration.",
+        "Professional, responsive company websites engineered for speed, technical SEO optimization, and seamless CMS integration.",
       icon: "Code",
       type: "website",
       isActive: true,
@@ -31,7 +35,7 @@ const webData = {
       _id: "2",
       title: "Custom Web Applications",
       description:
-        "CRM systems, booking systems, dashboards, and SaaS platforms built from scratch.",
+        "CRM systems, booking platforms, analytics dashboards, and multi-tenant SaaS products architected from the ground up.",
       icon: "LayoutDashboard",
       type: "webapp",
       isActive: true,
@@ -40,7 +44,7 @@ const webData = {
       _id: "3",
       title: "E-Commerce Applications",
       description:
-        "Complete online stores with payment gateway, admin panel, and order management.",
+        "High-converting online storefronts with secure payment gateways, inventory management, and real-time order tracking.",
       icon: "ShoppingCart",
       type: "ecommerce",
       isActive: true,
@@ -49,7 +53,7 @@ const webData = {
       _id: "4",
       title: "Mobile App UI & Backend",
       description:
-        "React Native app UI with secure backend APIs and database integration.",
+        "Cross-platform React Native mobile experiences backed by secure, scalable APIs and real-time database synchronization.",
       icon: "Smartphone",
       type: "mobileapp",
       isActive: true,
@@ -58,7 +62,7 @@ const webData = {
       _id: "5",
       title: "Custom Software Solutions",
       description:
-        "Tailor-made web solutions for startups and enterprises based on specific requirements.",
+        "Tailor-made software systems for startups and enterprises built around your exact operational workflows.",
       icon: "Settings",
       type: "custom",
       isActive: true,
@@ -70,8 +74,8 @@ const webData = {
       _id: "1",
       title: "Advanced E-Commerce Application",
       description:
-        "Modern online shopping platform with admin dashboard, order tracking, payment gateway and analytics.",
-      techStack: ["MERN stack", "Next js", "React Native"],
+        "Modern online shopping platform with admin dashboard, order tracking, payment gateway integration, and real-time sales analytics.",
+      techStack: ["MERN Stack", "Next.js", "React Native"],
       images: ["https://miro.medium.com/1*VNoETQG1aBwujmj9qMBbLQ.png"],
       liveLink: "#",
       githubLink: "#",
@@ -79,13 +83,12 @@ const webData = {
       amount: 25000,
       type: "ecommerce",
     },
-
     {
       _id: "2",
       title: "School Management System",
       description:
-        "Complete ERP system for schools including student management, attendance tracking, exam reports and admin control.",
-      techStack: ["MERN stack", "Next js", "React Native"],
+        "Complete ERP system for schools including student management, attendance tracking, exam reports, and centralized admin control.",
+      techStack: ["MERN Stack", "Next.js", "React Native"],
       images: [
         "https://mir-s3-cdn-cf.behance.net/projects/404/31e824134274771.Y3JvcCwxMzA5LDEwMjQsODcsMA.jpg",
       ],
@@ -95,13 +98,12 @@ const webData = {
       amount: 30000,
       type: "erp",
     },
-
     {
       _id: "3",
       title: "Hospital Management Dashboard",
       description:
-        "Web-based hospital system with patient records, doctor scheduling, billing and analytics dashboard.",
-      techStack: ["MERN stack", "Next js", "React Native"],
+        "Web-based hospital management platform with patient records, doctor scheduling, billing workflows, and clinical analytics.",
+      techStack: ["MERN Stack", "Next.js", "React Native"],
       images: [
         "https://www.mephics.co.tz/images/uploads/hospital_management_system_hms_dashboard.png",
       ],
@@ -111,13 +113,12 @@ const webData = {
       amount: 40000,
       type: "healthcare",
     },
-
     {
       _id: "4",
       title: "Restaurant Ordering System",
       description:
-        "Online food ordering web app with menu management, live order tracking and admin dashboard.",
-      techStack: ["MERN stack", "Next js", "React Native"],
+        "Online food ordering web app with dynamic menu management, live kitchen order tracking, and POS admin dashboard.",
+      techStack: ["MERN Stack", "Next.js", "React Native"],
       images: [
         "https://trufflesystems.io/wp-content/uploads/truffle-pos_online-ordering_pos_kds.png",
       ],
@@ -127,13 +128,12 @@ const webData = {
       amount: 30000,
       type: "restaurant",
     },
-
     {
       _id: "5",
       title: "SaaS Subscription Platform",
       description:
-        "Multi-user SaaS application with subscription plans, payment integration and role-based access.",
-      techStack: ["MERN stack", "Next js", "React Native"],
+        "Multi-tenant SaaS application featuring tiered subscription plans, automated billing integration, and role-based access control.",
+      techStack: ["MERN Stack", "Next.js", "React Native"],
       images: [
         "https://icubetechnolabs.com/wp-content/uploads/2025/03/icube-blogs-1.png",
       ],
@@ -143,15 +143,14 @@ const webData = {
       amount: 15000,
       type: "saas",
     },
-
     {
       _id: "6",
       title: "Real Estate Property Platform",
       description:
-        "Property listing web application with search filters, admin approval system and user authentication.",
-      techStack: ["MERN stack", "Next js", "React Native"],
+        "Property listing marketplace with intelligent search filters, admin approval workflows, and verified user authentication.",
+      techStack: ["MERN Stack", "Next.js", "React Native"],
       images: [
-        "https://cdn.dribbble.com/userupload/31833259/file/original-6fcdf371f24c05beed22572ba3e74375.png?format=webp&resize=400x300&vertical=center",
+        "https://cdn.dribbble.com/userupload/31833259/file/original-6fcdf371f24c05beed22572ba3e74375.png?format=webp&resize=800x600&vertical=center",
       ],
       liveLink: "#",
       githubLink: "#",
@@ -159,29 +158,29 @@ const webData = {
       amount: 85000,
       type: "realestate",
     },
-
     {
       _id: "7",
       title: "Custom CRM System",
       description:
-        "Business CRM system with sales tracking, lead management and reporting dashboard with AI integration.",
-      techStack: ["MERN stack", "Next js", "React Native", "AI integration"],
-      images: ["https://images.unsplash.com/photo-1551288049-bebda4e38f71"],
+        "Enterprise CRM platform with sales pipeline tracking, lead management, automated reporting, and AI-assisted insights.",
+      techStack: ["MERN Stack", "Next.js", "React Native", "AI Integration"],
+      images: [
+        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80&auto=format",
+      ],
       liveLink: "#",
       githubLink: "#",
       isActive: true,
       amount: 70000,
       type: "crm",
     },
-
     {
       _id: "8",
       title: "Mobile App Backend API",
       description:
-        "Secure backend system powering a mobile application with authentication, notifications and data sync.",
-      techStack: ["MERN stack", "Next js", "React Native"],
+        "High-security backend architecture powering mobile applications with JWT authentication, push notifications, and offline data sync.",
+      techStack: ["MERN Stack", "Next.js", "React Native"],
       images: [
-        "https://cdn.dribbble.com/userupload/11363173/file/original-4cdec4411c881f750b6911b86183834f.png?resize=400x0",
+        "https://cdn.dribbble.com/userupload/11363173/file/original-4cdec4411c881f750b6911b86183834f.png?resize=800x0",
       ],
       liveLink: "#",
       githubLink: "#",
@@ -194,16 +193,15 @@ const webData = {
   contact: {
     phoneNumbers: [{ label: "Freelance", number: "+91 6379351328" }],
     emails: [{ label: "Business", email: "ashithashith593@gmail.com" }],
-    address: " kanniyakumari tamil nadu, India",
+    address: "Kanniyakumari, Tamil Nadu, India",
     socialMedia: {
       instagram: "https://www.instagram.com/a4_tech_sentinels",
-      linkedin: "linkedin.com/in/ashith-s-f-141612359",
+      linkedin: "https://linkedin.com/in/ashith-s-f-141612359",
       twitter: "#",
       github: "https://github.com/Ashithdeveloper",
     },
   },
 };
-
 
 export const API = import.meta.env.VITE_API_URL;
 export const localHost = "http://localhost:3000";

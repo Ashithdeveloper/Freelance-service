@@ -2,7 +2,7 @@ import { create } from "zustand";
 import axiosInstance from "../axois";
 import { toast } from "react-toastify";
 
-const useDataStore = create((set, get) => ({
+const useDataStore = create((set) => ({
   projects: [],
   services: [],
   webContact: null,
@@ -135,7 +135,10 @@ const useDataStore = create((set, get) => ({
   addService: async (data) => {
     try {
       const res = await axiosInstance.post("/addService", data);
-      const newService = res.data?.service || { ...data, _id: Date.now().toString() };
+      const newService =
+        res.data?.service ||
+        res.data?.createService ||
+        { ...data, _id: Date.now().toString() };
       set((state) => ({
         services: [...state.services, newService],
       }));
@@ -149,9 +152,10 @@ const useDataStore = create((set, get) => ({
   editService: async (id, data) => {
     try {
       const res = await axiosInstance.put(`/editService/${id}`, data);
+      const savedService = res.data?.service || res.data?.updatedService;
       set((state) => ({
         services: state.services.map((s) =>
-          s._id === id ? res.data?.service || { ...s, ...data } : s
+          s._id === id ? savedService || { ...s, ...data } : s
         ),
       }));
       toast.success("Service updated successfully");
@@ -179,7 +183,7 @@ const useDataStore = create((set, get) => ({
     try {
       const res = await axiosInstance.post("/webContact", data);
       set({
-        webContact: res.data?.webContact || data,
+        webContact: res.data?.webContact || res.data?.updatedContact || data,
       });
       toast.success("Contact details updated successfully");
     } catch (error) {

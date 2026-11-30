@@ -26,6 +26,10 @@ const projectPhotoSchema = new mongoose_1.default.Schema({
         type: Boolean,
         default: true,
     },
+    type: {
+        type: String,
+        default: "webapp",
+    },
     amount: {
         type: Number,
         default: 0,

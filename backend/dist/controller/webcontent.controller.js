@@ -115,20 +115,20 @@ exports.deleteService = deleteService;
 //ProjectPoto upload
 const addProject = async (req, res) => {
     try {
-        const { title, description, techStack, images, liveLink, githubLink, amount, isActive, } = req.body;
+        const { title, description, techStack, images, liveLink, githubLink, amount, isActive, type, } = req.body;
         // Parse techStack back to array
         const parsedTechStack = Array.isArray(techStack)
             ? techStack
             : typeof techStack === "string"
-                ? techStack.split(",").map((tech) => tech.trim())
+                ? techStack.split(",").map((tech) => tech.trim()).filter(Boolean)
                 : [];
         const parsedImages = Array.isArray(images)
             ? images
             : images
                 ? [images]
                 : [];
-        if (!title || !description || !parsedTechStack || !isActive || !images)
-            return res.status(400).json({ message: "Project is required" });
+        if (!title || !description || parsedTechStack.length === 0 || parsedImages.length === 0)
+            return res.status(400).json({ message: "Title, description, techStack, and images are required" });
         const createProject = await projectPhoto_1.default.create({
             title,
             description,
@@ -137,7 +137,8 @@ const addProject = async (req, res) => {
             images: parsedImages,
             githubLink,
             amount,
-            isActive,
+            type: type || "webapp",
+            isActive: typeof isActive === "boolean" ? isActive : true,
         });
         if (!createProject) {
             return res.status(404).json({ message: "Project not found" });
@@ -165,9 +166,11 @@ const deleteProject = async (req, res) => {
             return res.status(404).json({ message: "Project not found" });
         }
         if (existingProject.images.length > 0) {
-            await Promise.all(existingProject.images.map((img) => (0, cloudinaryDelete_1.deleteFromCloudinary)(img.public_id)));
+            await Promise.all(existingProject.images
+                .filter((img) => Boolean(img?.public_id))
+                .map((img) => (0, cloudinaryDelete_1.deleteFromCloudinary)(img.public_id)));
         }
-        const project = await projectPhoto_1.default.findByIdAndDelete(id);
+        await projectPhoto_1.default.findByIdAndDelete(id);
         return res.status(200).json({
             message: "Project deleted successfully",
         });
@@ -185,40 +188,44 @@ const updateProject = async (req, res) => {
         if (!id) {
             return res.status(400).json({ message: "Project ID is required" });
         }
-        const { title, description, techStack, images, liveLink, githubLink, amount, isActive, } = req.body;
+        const { title, description, techStack, images, liveLink, githubLink, amount, isActive, type, } = req.body;
         const existingProject = await projectPhoto_1.default.findById(id);
         if (!existingProject) {
             return res.status(404).json({ message: "Project not found" });
         }
-        if (existingProject.images.length > 0) {
-            await Promise.all(existingProject.images.map((img) => (0, cloudinaryDelete_1.deleteFromCloudinary)(img.public_id)));
-        }
         const parsedTechStack = Array.isArray(techStack)
             ? techStack
             : typeof techStack === "string"
-                ? techStack.split(",").map((tech) => tech.trim())
+                ? techStack.split(",").map((tech) => tech.trim()).filter(Boolean)
                 : [];
-        // ✅ Normalize images
+        // Normalize images
         const parsedImages = Array.isArray(images)
             ? images
             : images
                 ? [images]
                 : [];
+        if (images !== undefined && existingProject.images.length > 0) {
+            await Promise.all(existingProject.images
+                .filter((img) => Boolean(img?.public_id))
+                .map((img) => (0, cloudinaryDelete_1.deleteFromCloudinary)(img.public_id)));
+        }
         const updateData = {};
-        if (title)
+        if (title !== undefined)
             updateData.title = title;
-        if (description)
+        if (description !== undefined)
             updateData.description = description;
-        if (techStack)
+        if (techStack !== undefined)
             updateData.techStack = parsedTechStack;
-        if (images)
+        if (images !== undefined)
             updateData.images = parsedImages;
-        if (liveLink)
+        if (liveLink !== undefined)
             updateData.liveLink = liveLink;
-        if (githubLink)
+        if (githubLink !== undefined)
             updateData.githubLink = githubLink;
-        if (amount)
+        if (amount !== undefined)
             updateData.amount = amount;
+        if (type !== undefined)
+            updateData.type = type;
         if (typeof isActive === "boolean")
             updateData.isActive = isActive;
         const updatedProject = await projectPhoto_1.default.findByIdAndUpdate(id, updateData, { new: true });
@@ -229,6 +236,7 @@ const updateProject = async (req, res) => {
     }
     catch (error) {
         console.log(error);
+        return res.status(500).json({ message: "Internal Server Error" });
     }
 };
 exports.updateProject = updateProject;
@@ -260,7 +268,9 @@ const webHeroSelection = async (req, res) => {
         }
         // DELETE OLD CLOUDINARY IMAGES
         if (webContent.heroSection.images.length > 0) {
-            await Promise.all(webContent.heroSection.images.map((img) => (0, cloudinaryDelete_1.deleteFromCloudinary)(img.public_id)));
+            await Promise.all(webContent.heroSection.images
+                .filter((img) => Boolean(img?.public_id))
+                .map((img) => (0, cloudinaryDelete_1.deleteFromCloudinary)(img.public_id)));
         }
         // UPDATE DATA
         webContent.heroSection = {
